@@ -12,6 +12,8 @@ public class CuttingCounter : BaseCounter
     {
         public float progressNormalized;
     }
+    public event EventHandler OnCut;
+
 
     public override void Interact(Player player)
     {
@@ -31,9 +33,8 @@ public class CuttingCounter : BaseCounter
                     CuttingRecipeSO cuttingRecipeSO = GetCuttingRecipeSOWithInput(GetKitchenObject().GetKitchenObjectSO());
                     OnProgressChanged?.Invoke(this, new OnCuttingProgressChangedEventArgs
                     {
-                        // Float
-                        progressNormalized = (float)cuttingProgress / cuttingRecipeSO.cuttingProgressMax
-                    });
+                        progressNormalized = (float) cuttingProgress / cuttingRecipeSO.cuttingProgressMax
+                    });   
                 }
                 else{
                     //There is no kitchenObject on the player
@@ -48,7 +49,10 @@ public class CuttingCounter : BaseCounter
                 {
                     // Pick it up   
                     GetKitchenObject().SetKitchenObjectParent(player);
-                    
+                    OnProgressChanged?.Invoke(this, new OnCuttingProgressChangedEventArgs
+                    {
+                        progressNormalized = 0f
+                    });
                 }
         }
     }
@@ -59,7 +63,12 @@ public class CuttingCounter : BaseCounter
         {
             cuttingProgress++;
             CuttingRecipeSO cuttingProgressMax = GetCuttingRecipeSOWithInput(GetKitchenObject().GetKitchenObjectSO());
-            // 
+            OnProgressChanged?.Invoke(this, new OnCuttingProgressChangedEventArgs
+            {
+                progressNormalized = (float)cuttingProgress / cuttingProgressMax.cuttingProgressMax
+            });
+            OnCut?.Invoke(this, EventArgs.Empty);
+            
             if(cuttingProgress >= cuttingProgressMax.cuttingProgressMax)
             {
                 // Get the output KitchenObjectSO for the current input KitchenObjectSO
@@ -101,6 +110,7 @@ public class CuttingCounter : BaseCounter
         }
         return null;
     }
+
 
 }
 

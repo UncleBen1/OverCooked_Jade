@@ -102,7 +102,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   kitChenObject: {fileID: 0}
   counterTopPoint: {fileID: 1268599691890480498}
-  cutKitchenObjectSO: {fileID: 11400000, guid: bcbd9e9ad62ab664cbed2ab800b421a4, type: 2}
+  cutKitchenObjectSOArray: []
 --- !u!1001 &1982304987540807445
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -18,7 +18,7 @@ public class ProgressBarUI : MonoBehaviour
     {
         // Give the progress bar a value between 0 and 1, representing the cutting progress
         barImage.fillAmount = e.progressNormalized;
-        if (e.progressNormalized > 0f || e.progressNormalized < 1f)
+        if (barImage.fillAmount > 0f && barImage.fillAmount < 1f)
         {
             Show();
         }
